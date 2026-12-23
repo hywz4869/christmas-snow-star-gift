@@ -14,7 +14,7 @@ html,body{overscroll-behavior:none;height:100dvh}button{-webkit-tap-highlight-co
 <canvas id="scene" aria-label="可拖动旋转的三维雪中圣诞树"></canvas><div class="vignette"></div>
 <div class="bottom"><button class="primary" id="enter">走近一点</button><div class="hint" id="hint">有一份心意，在树下等你</div></div>
 <button class="star-hit" id="star" aria-label="点亮星星，打开圣诞礼物"></button>
-<div class="tools"><button class="quiet" id="reset">回到树前</button><button class="quiet" id="again" hidden>再看一次</button><button class="quiet" id="customize" hidden>定制心意</button></div>
+<div class="tools"><button class="quiet" id="again" hidden>再看一次</button><button class="quiet" id="customize" hidden>定制心意</button></div>
 <div class="overlay" id="letter" role="dialog" aria-modal="true" aria-labelledby="letterTitle"><article class="card"><div class="star-mark">✧</div><div class="small">JUST FOR YOU</div><h2 id="letterTitle">圣诞快乐</h2><div class="message" id="message"></div><button class="quiet" id="close">收好祝福，继续看雪 ↗</button></article></div>
 <dialog id="editor"><h2>写下你的心意</h2><label for="blessing">一句祝福</label><textarea id="blessing"></textarea><div id="gift-fields"></div><p class="note">保存后可预览。下载的 HTML 已包含你的文案，直接把文件送给对方即可。</p><div class="actions"><button class="quiet" id="cancel">取消</button><button class="primary" id="save">保存</button><button class="primary" id="download">下载</button></div></dialog>
 <script id="gift-data" type="application/json">{"blessing":"愿你这个冬天有热乎乎的东西吃，有软乎乎的觉睡，还有我陪你。"}</script>
@@ -44,7 +44,7 @@ function updateCamera(dt){
 }
 function restoreView(){clearTimeout(cardTimer);activeGift=null;if(savedCamera){destination={...savedCamera};savedCamera=null}}
 function resetView(){restoreView();destination={...initialCamera,distance:entered?6.4:7.2};$('letter').classList.remove('open')}
-$('reset').onclick=resetView;
+
 
 let seed=1925;function random(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 const foliage=[],lamps=[],flakes=[],ornaments=[];
