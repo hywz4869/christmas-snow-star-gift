@@ -17,7 +17,7 @@ html,body{overscroll-behavior:none;height:100dvh}button{-webkit-tap-highlight-co
 <div class="tools"><button class="quiet" id="again" hidden>再看一次</button><button class="quiet" id="customize" hidden>定制心意</button></div>
 <div class="overlay" id="letter" role="dialog" aria-modal="true" aria-labelledby="letterTitle"><article class="card"><div class="star-mark">✧</div><div class="small">JUST FOR YOU</div><h2 id="letterTitle">圣诞快乐</h2><div class="message" id="message"></div><button class="quiet" id="close">收好祝福，继续看雪 ↗</button></article></div>
 <dialog id="editor"><h2>写下你的心意</h2><label for="blessing">一句祝福</label><textarea id="blessing"></textarea><div id="gift-fields"></div><p class="note">保存后可预览。下载的 HTML 已包含你的文案，直接把文件送给对方即可。</p><div class="actions"><button class="quiet" id="cancel">取消</button><button class="primary" id="save">保存</button><button class="primary" id="download">下载</button></div></dialog>
-<script id="gift-data" type="application/json">{"blessing":"愿你这个冬天有热乎乎的东西吃，有软乎乎的觉睡，还有我陪你。"}</script>
+<script id="gift-data" type="application/json">{"blessing": "圣诞快乐。以后还有好多场雪想和你一起看，好多平凡的小日子想和你一起过。\n\n圣诞快乐，我最爱的你。", "notes": ["谢谢你来到我的生活里，让那些原本平平无奇的日子，都有了值得期待的事。", "和你在一起以后，我发现幸福可以很简单，吃饭、散步，聊一些没什么主题的话，就很好。", "希望你所有认真付出的努力都有回音，也希望在你想休息的时候，能够放轻松的休息。", "愿你所期待的美好，都慢慢来到你身边。"]}</script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -33,7 +33,7 @@ const initialCamera={x:0,y:1.7,z:0,yaw:0,pitch:.08,distance:7.2};
 let camera={...initialCamera}, destination={...initialCamera}, savedCamera=null, activeGift=null, cardTimer;
 const openedGifts=new Map();
 
-const defaultNotes=['愿你每个平凡的日子，都有一点甜，也有一点被爱的惊喜。','天气再冷，也想把最暖的拥抱留给你。','想和你一起，把以后的每个冬天都过得热气腾腾。','愿你所期待的美好，都慢慢来到你身边。圣诞快乐，我最喜欢的你。'];
+const defaultNotes=["谢谢你来到我的生活里，让那些原本平平无奇的日子，都有了值得期待的事。", "和你在一起以后，我发现幸福可以很简单，吃饭、散步，聊一些没什么主题的话，就很好。", "希望你所有认真付出的努力都有回音，也希望在你想休息的时候，能够放轻松的休息。", "愿你所期待的美好，都慢慢来到你身边。"];
 const presents=[{x:.62,y:1.08,z:.57,color:'#963f50'},{x:-.47,y:1.88,z:.30,color:'#286657'},{x:.16,y:2.54,z:-.34,color:'#a47546'},{x:-.65,y:.67,z:-.65,color:'#685080'}];
 const giftFields=$('gift-fields');
 for(let i=0;i<presents.length;i++){const label=document.createElement('label');label.htmlFor='note-'+i;label.textContent='礼物 '+(i+1)+' 的祝福';const field=document.createElement('textarea');field.id='note-'+i;giftFields.append(label,field)}
