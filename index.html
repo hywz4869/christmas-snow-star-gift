@@ -12,7 +12,7 @@ html,body{overscroll-behavior:none;height:100dvh}button{-webkit-tap-highlight-co
 </head>
 <body>
 <canvas id="scene" aria-label="可拖动旋转的三维雪中圣诞树"></canvas><div class="vignette"></div>
-<div class="bottom"><button class="primary" id="enter">走近一点</button><div class="hint" id="hint">有一份心意，在树下等你</div></div>
+<div class="bottom"><button class="primary" id="enter">走近一点</button><div class="hint" id="hint">树影与星光之间，藏着五句想对你说的话。</div></div>
 <button class="star-hit" id="star" aria-label="点亮星星，打开圣诞礼物"></button>
 <div class="tools"><button class="quiet" id="again" hidden>再看一次</button><button class="quiet" id="customize" hidden>定制心意</button></div>
 <div class="overlay" id="letter" role="dialog" aria-modal="true" aria-labelledby="letterTitle"><article class="card"><div class="star-mark">✧</div><div class="small">JUST FOR YOU</div><h2 id="letterTitle">圣诞快乐</h2><div class="message" id="message"></div><button class="quiet" id="close">收好祝福，继续看雪 ↗</button></article></div>
@@ -357,11 +357,11 @@ let revealTimer;
 function showLetter(){ restoreView();$('letterTitle').textContent='圣诞快乐';$('close').textContent='收好祝福，继续看雪 ↗'; $('message').textContent=gift.blessing;$('letter').classList.add('open');$('close').focus()}
 $('star').onclick=()=>{if(revealed){if(performance.now()-revealTime>=4200||reduced)showLetter();return}revealed=true;revealTime=performance.now();destination={...initialCamera,yaw:camera.yaw,distance:6.4};document.body.classList.add('revealed');$('again').hidden=false;revealTimer=setTimeout(showLetter,reduced?150:4200)};
 $('close').onclick=()=>{$('letter').classList.remove('open');restoreView();canvas.focus()};
-$('again').onclick=()=>{clearTimeout(revealTimer);revealed=false;revealTime=0;entered=false;resetView();document.body.classList.remove('entered','revealed');$('letter').classList.remove('open');$('star').style.display='none';$('again').hidden=true;$('hint').textContent='有一份心意，在树下等你';$('enter').focus()};
+$('again').onclick=()=>{clearTimeout(revealTimer);revealed=false;revealTime=0;entered=false;resetView();document.body.classList.remove('entered','revealed');$('letter').classList.remove('open');$('star').style.display='none';$('again').hidden=true;$('hint').textContent='树影与星光之间，藏着五句想对你说的话。';$('enter').focus()};
 $('customize').onclick=()=>{$('blessing').value=gift.blessing;defaultNotes.forEach((note,i)=>$('note-'+i).value=gift.notes?.[i]||note);$('editor').showModal()};$('cancel').onclick=()=>$('editor').close();
 function save(){gift={blessing:$('blessing').value.trim()||gift.blessing,notes:defaultNotes.map((note,i)=>$('note-'+i).value.trim()||note)};$('gift-data').textContent=JSON.stringify(gift).replace(/</g,'\\u003c');$('message').textContent=gift.blessing}
 $('save').onclick=()=>{save();$('editor').close()};
-$('download').onclick=()=>{save();const copy=document.documentElement.cloneNode(true);copy.querySelector('body').className='';copy.querySelector('#gift-fields').replaceChildren();copy.querySelector('#editor').removeAttribute('open');copy.querySelector('#letter').classList.remove('open');copy.querySelector('#star').style.display='none';copy.querySelector('#again').hidden=true;copy.querySelector('#hint').textContent='有一份心意，在树下等你';const url=URL.createObjectURL(new Blob(['<!doctype html>\n'+copy.outerHTML],{type:'text/html;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='给你的圣诞礼物.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('editor').close()};
+$('download').onclick=()=>{save();const copy=document.documentElement.cloneNode(true);copy.querySelector('body').className='';copy.querySelector('#gift-fields').replaceChildren();copy.querySelector('#editor').removeAttribute('open');copy.querySelector('#letter').classList.remove('open');copy.querySelector('#star').style.display='none';copy.querySelector('#again').hidden=true;copy.querySelector('#hint').textContent='树影与星光之间，藏着五句想对你说的话。';const url=URL.createObjectURL(new Blob(['<!doctype html>\n'+copy.outerHTML],{type:'text/html;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='给你的圣诞礼物.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('editor').close()};
 addEventListener('keydown',e=>{
  if($('editor').open||['INPUT','TEXTAREA'].includes(document.activeElement?.tagName))return;
  if(e.key==='Escape'){$('letter').classList.remove('open');restoreView();canvas.focus();return}
